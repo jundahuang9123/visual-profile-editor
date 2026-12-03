@@ -1,0 +1,20 @@
+# How the generated example profile (examples/rq2-exports) expresses each fact
+# key. Proposed by `scripts/evaluate_rq2.py propose-binding`, then reviewed.
+# PILOT review by the harness author; a reported run needs a domain reviewer.
+# The script also proposed asset_type -> cx:hasIFCEntity and
+# building -> dcterms:provenance; both were rejected as wrong and set to null.
+profile: generated
+dataset_types: [dcat:Dataset]
+reviewed_by: pilot
+keys:
+  publisher: {path: [dcterms:publisher], encoding: iri, confirmed: true, inherited: true}
+  access_url: {path: [dcat:distribution, dcat:accessURL], encoding: iri, node_types: [dcat:Distribution], confirmed: true, inherited: true}
+  representation: {path: [dcat:distribution, dcterms:format], encoding: literal, node_types: [dcat:Distribution], confirmed: true, inherited: true}
+  phase: {path: [dcat:theme], encoding: iri, confirmed: true, proposed_from: dcat:theme}
+  aas_submodel: {path: [cx:hasAASSubmodel], encoding: iri, confirmed: true, proposed_from: cx:hasAASSubmodel}
+  ifc_entity: {path: [cx:hasIFCEntity], encoding: iri, confirmed: true, proposed_from: cx:hasIFCEntity}
+  source_system: {path: [dcterms:provenance], encoding: literal, confirmed: true, proposed_from: dcterms:provenance}
+  asset_type: null
+  building: null
+  license: null
+  ifc_schema_version: null

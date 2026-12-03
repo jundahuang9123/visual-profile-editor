@@ -20,6 +20,7 @@ COPY scripts /app/scripts
 COPY schemas /app/schemas
 COPY profiles /app/profiles
 COPY examples /app/examples
+COPY profile-evaluation /app/profile-evaluation
 COPY --from=frontend-build /frontend/dist /app/frontend-dist
 RUN chmod +x /app/scripts/generate.sh && mkdir -p /app/generated/jsonschema /app/generated/shacl
 

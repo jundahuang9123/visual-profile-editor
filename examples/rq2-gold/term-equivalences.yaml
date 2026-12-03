@@ -1,0 +1,6 @@
+# Declared relations between properties, used in matching pass 2.
+# relation: equivalent (full credit) | subproperty (partial credit).
+equivalences:
+  - {a: dcat:theme, b: dcterms:subject, relation: subproperty}
+  - {a: dcat:keyword, b: dcterms:subject, relation: subproperty}
+  - {a: dcat:landingPage, b: foaf:page, relation: subproperty}

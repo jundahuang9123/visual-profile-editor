@@ -20,8 +20,13 @@ The trace check is independent of both: it needs no reference profile and
 audits how the profile was produced. Results are reported side by side, never
 merged into one score.
 
-Status: design only. Nothing in this document is implemented yet. For the
-pipeline being evaluated see [profile-generation.md](profile-generation.md);
+Status: implemented in `profile-evaluation/`, with a command line
+(`scripts/evaluate_rq2.py`), backend routes and a workbench Evaluation tab.
+The gold assets under `examples/rq2-gold` and `examples/discovery-testbed`
+are a **pilot** written with the harness, not expert-authored: numbers from
+them show that the harness works, not how good the generator is. The
+generator changes listed under [Trace check](#trace-check) are not done. For
+the pipeline being evaluated see [profile-generation.md](profile-generation.md);
 for the existing RQ1 harness see
 [requirement-extraction.md](requirement-extraction.md).
 
@@ -102,8 +107,11 @@ python scripts/evaluate_rq2.py trace \
     --out evaluation/rq2-trace.json
 ```
 
-`similarity` also accepts two plain LinkML or SHACL files, so any two profiles
-can be compared. The RQ2 package is the preferred input for the generated
+`all` runs every part the given inputs allow. `propose-binding` writes a
+draft binding for a generated profile (see Track B). `--scope` chooses what
+is compared: `delta` (added or changed over the base, the default), `added`
+(new terms only) or `full`. `similarity` also accepts two plain LinkML or
+SHACL files, so any two profiles can be compared. The RQ2 package is the preferred input for the generated
 side because it holds the provenance needed for error attribution.
 
 ## Shared core: the canonical profile model
@@ -319,16 +327,17 @@ minimal mode.
 Two shape graphs can look different and still accept and reject the same
 records. This check measures that directly.
 
-- Take the Track B records, plus mutants: one mandatory fact removed, or a
-  literal where an IRI is expected.
-- Rewrite property IRIs through the Track A alignment so both shape graphs
-  see the same record.
-- Validate with both shape graphs.
+- Take the Track B fact sheets, plus mutants made at fact level: one fact
+  removed, or its value kind flipped between literal and IRI.
+- Express each record under each profile's own binding, and validate it with
+  that profile's own shapes. A profile without a shapes file gets shapes
+  built from its canonical statements.
 - Report verdict agreement and Cohen's kappa, at violation level and at
   warning level separately. List every disagreement.
 
-The check is limited to terms matched in Track A. Unmatched terms are already
-counted there.
+Only facts that both profiles can express are mutated. Mutating facts, not
+triples, means no property rewriting is needed and nested placements such as
+`cx:semanticAnchor` are handled by the bindings.
 
 ## Trace check
 
@@ -364,7 +373,7 @@ source artefact -> evidence unit -> requirement -> review decision
 | D3 | Decisions | The ids in `merged_from` resolve. |
 | R1 | Run identity | The package names its requirement set by id and content hash. |
 | R2 | Run identity | The RQ1 export names its corpus files by name and hash, and records strategy, extractor, model and prompt version. |
-| R3 | Run identity | Replay: generating again from the recorded inputs gives the same change ids and the same artefacts. |
+| R3 | Run identity | Replay: generating again from the recorded change set gives the same artefacts. Replaying from the requirement set needs the reviewed set in the package, which is not exported yet. |
 
 B6 needs one resolver per artefact kind. Text evidence is checked verbatim
 against the source file. Structured evidence holds derived statements such as
@@ -459,8 +468,11 @@ One JSON file per run:
 ### Wiring
 
 - `backend/app/evaluation_routes.py` adds `GET /api/evaluation/runs`,
-  `GET /api/evaluation/runs/{id}` and `POST /api/evaluation/runs`. Runs are
-  stored under the workspace, next to the active profile.
+  `GET /api/evaluation/runs/{id}`, `POST /api/evaluation/runs` and
+  `GET /api/evaluation/defaults`. Runs are stored under
+  `.vpe-workspace/evaluations/`, or `VPE_EVALUATION_DIR` if set. A run can
+  take an RQ2 package and an RQ1 export uploaded from the tab; without them
+  it uses the committed examples.
 - `frontend/src/App.tsx` gets an `evaluation` value in `WorkbenchTab`, shown
   by a new `EvaluationPanel.tsx`.
 - The routes live in the main backend, not in `requirement-reuse-service`.

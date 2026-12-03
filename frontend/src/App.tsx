@@ -11,6 +11,7 @@ import {
 import Editor from '@monaco-editor/react';
 import '@xyflow/react/dist/style.css';
 import { ClassNode } from './components/ClassNode';
+import { EvaluationPanel } from './components/EvaluationPanel';
 import { Inspector } from './components/Inspector';
 import { ProfileStartScreen } from './components/ProfileStartScreen';
 import { ProfileValidationPanel, type ValidationResult } from './components/ProfileValidationPanel';
@@ -51,7 +52,7 @@ type EditorCanvasProps = {
 };
 
 type PreviewTab = 'linkml' | 'shacl' | 'jsonschema' | 'rdf';
-type WorkbenchTab = 'profile' | 'requirements' | 'reuse' | 'validation' | 'export';
+type WorkbenchTab = 'profile' | 'requirements' | 'reuse' | 'validation' | 'export' | 'evaluation';
 
 function EditorCanvas({ onPreviewTabChange, previewLoading, previewTab, previewText, yamlVisible }: EditorCanvasProps) {
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -364,6 +365,7 @@ export default function App() {
             { id: 'reuse', label: 'Reuse Recommendations' },
             { id: 'validation', label: 'Validation' },
             { id: 'export', label: 'Export' },
+            { id: 'evaluation', label: 'Evaluation' },
           ].map((tab) => (
             <button
               className={activeTab === tab.id ? 'active' : undefined}
@@ -398,6 +400,8 @@ export default function App() {
               yamlVisible={yamlVisible}
             />
           </>
+        ) : activeTab === 'evaluation' ? (
+          <EvaluationPanel onStatus={setStatus} />
         ) : (
           <RequirementWorkbench initialView={activeTab === 'reuse' ? 'reuse' : 'requirements'} onStatus={setStatus} />
         )}

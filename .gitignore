@@ -9,3 +9,4 @@ frontend/dist/
 generated/
 requirement-sets/
 *.log
+evaluation/cache/

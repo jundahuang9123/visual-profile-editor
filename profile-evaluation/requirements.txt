@@ -1,0 +1,6 @@
+# Dependencies of the RQ2 evaluation harness.
+# Matching and scoring are pure Python; pyshacl is needed for record validation
+# and the SHACL behaviour check (both are skipped cleanly without it).
+rdflib==7.1.4
+PyYAML==6.0.2
+pyshacl

@@ -1,0 +1,16 @@
+# Links each reference profile element to the gold requirement(s) it serves
+# (ids from examples/rq1-gold/requirements.yaml) and the question ids from
+# examples/discovery-testbed/questions.yaml. Used to attribute missed elements
+# to a pipeline stage. PILOT mapping for the pilot reference.
+elements:
+  - {element: dcterms:title, gold_requirement_ids: [gold-1], question_ids: []}
+  - {element: dcterms:description, gold_requirement_ids: [gold-1], question_ids: []}
+  - {element: dcat:keyword, gold_requirement_ids: [gold-1], question_ids: []}
+  - {element: dcterms:license, gold_requirement_ids: [gold-2], question_ids: [cq-05]}
+  - {element: dcterms:rights, gold_requirement_ids: [gold-2], question_ids: [cq-05]}
+  - {element: cx:hasAASSubmodel, gold_requirement_ids: [gold-3], question_ids: [cq-04]}
+  - {element: cx:hasRepresentationType, gold_requirement_ids: [gold-4], question_ids: [cq-03]}
+  - {element: cx:hasLifecyclePhase, gold_requirement_ids: [gold-5], question_ids: [cq-06]}
+  - {element: cx:describesAssetType, gold_requirement_ids: [gold-6], question_ids: [cq-01]}
+  - {element: cx:hasIFCEntity, gold_requirement_ids: [gold-6], question_ids: [cq-01]}
+  - {element: cx:hasDataSourceSystem, gold_requirement_ids: [gold-7], question_ids: []}

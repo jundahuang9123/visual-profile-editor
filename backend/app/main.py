@@ -12,6 +12,7 @@ from rdflib import Graph, Literal, Namespace, RDF, URIRef
 
 from general_ontology_editor import create_app
 
+from .evaluation_routes import evaluation_router
 from .profile_routes import profile_router
 from .requirement_routes import requirement_router
 
@@ -46,6 +47,7 @@ app = create_app(
     include_validation_route=False,
 )
 app.include_router(profile_router(BASE_DIR))
+app.include_router(evaluation_router(BASE_DIR))
 app.include_router(requirement_router(os.getenv('REQUIREMENT_REUSE_SERVICE_URL', 'http://requirement-reuse-service:8010')))
 
 

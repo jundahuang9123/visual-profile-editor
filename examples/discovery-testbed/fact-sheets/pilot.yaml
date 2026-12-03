@@ -1,0 +1,144 @@
+# PILOT fact sheets for the RQ2 discovery testbed (10 of a target of 30 to 50).
+# Each sheet describes a dataset without any profile vocabulary. Facts are
+# typed with the discovery_need_types of rq1_codebook.yaml. Sheets ds-006,
+# ds-008 and ds-010 are distractors: their free text mentions terms that their
+# facts do not support.
+- id: ds-001
+  title: HVAC equipment register, Building X
+  description: Maintenance register of heating and ventilation units exported from the facility system.
+  keywords: [maintenance, register]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: hvac_equipment}
+    - {need: spatial_or_project_context, key: building, value: building_x}
+    - {need: lifecycle_phase, key: phase, value: operation}
+    - {need: semantic_anchor, key: aas_submodel, value: "https://example.org/aas/submodel/TechnicalData"}
+    - {need: representation_format, key: representation, value: aas}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-001"}
+    - {need: quality_or_provenance, key: source_system, value: cafm_system}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/facility-operator"}
+- id: ds-002
+  title: Architectural BIM model, Building X
+  description: Design model of the office building with walls, slabs and spaces.
+  keywords: [bim, model]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: building}
+    - {need: spatial_or_project_context, key: building, value: building_x}
+    - {need: lifecycle_phase, key: phase, value: design}
+    - {need: semantic_anchor, key: ifc_entity, value: "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBuilding"}
+    - {need: schema_or_standard, key: ifc_schema_version, value: IFC4}
+    - {need: representation_format, key: representation, value: ifc}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-002"}
+    - {need: quality_or_provenance, key: source_system, value: bim_authoring_tool}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/architect"}
+- id: ds-003
+  title: Zone temperature measurements, Building X
+  description: Time series of room temperature sensors per building zone.
+  keywords: [sensor, time series]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: sensor}
+    - {need: spatial_or_project_context, key: building, value: building_x}
+    - {need: lifecycle_phase, key: phase, value: operation}
+    - {need: semantic_anchor, key: aas_submodel, value: "https://example.org/aas/submodel/OperationalData"}
+    - {need: representation_format, key: representation, value: csv}
+    - {need: access_and_license, key: license, value: "https://example.org/licence/restricted"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-003"}
+    - {need: quality_or_provenance, key: source_system, value: building_management_system}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/facility-operator"}
+- id: ds-004
+  title: Pump asset shell, Plant Room 2
+  description: Asset administration shell of a circulation pump with technical data.
+  keywords: [pump, asset shell]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: hvac_equipment}
+    - {need: spatial_or_project_context, key: building, value: building_y}
+    - {need: lifecycle_phase, key: phase, value: operation}
+    - {need: semantic_anchor, key: aas_submodel, value: "https://example.org/aas/submodel/TechnicalData"}
+    - {need: representation_format, key: representation, value: aas}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-004"}
+    - {need: quality_or_provenance, key: source_system, value: manufacturer_portal}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-a"}
+- id: ds-005
+  title: Structural model, Bridge A12
+  description: Structural analysis model of the bridge deck and piers.
+  keywords: [structure, bridge]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: bridge}
+    - {need: spatial_or_project_context, key: building, value: bridge_a12}
+    - {need: lifecycle_phase, key: phase, value: construction}
+    - {need: semantic_anchor, key: ifc_entity, value: "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBridge"}
+    - {need: schema_or_standard, key: ifc_schema_version, value: IFC4X3}
+    - {need: representation_format, key: representation, value: ifc}
+    - {need: access_and_license, key: license, value: "https://example.org/licence/restricted"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-005"}
+    - {need: quality_or_provenance, key: source_system, value: bim_authoring_tool}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-a"}
+- id: ds-006
+  title: Handover documentation, Building X
+  description: Operation manuals collected at handover. Refers to the design intent of the HVAC equipment.
+  keywords: [handover, documents]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: building}
+    - {need: spatial_or_project_context, key: building, value: building_x}
+    - {need: lifecycle_phase, key: phase, value: operation}
+    - {need: representation_format, key: representation, value: pdf}
+    - {need: access_and_license, key: license, value: "https://example.org/licence/restricted"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-006"}
+    - {need: quality_or_provenance, key: source_system, value: document_management_system}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-a"}
+- id: ds-007
+  title: Energy meter readings, Building Y
+  description: Monthly electricity and heat meter readings.
+  keywords: [energy, meter]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: sensor}
+    - {need: spatial_or_project_context, key: building, value: building_y}
+    - {need: lifecycle_phase, key: phase, value: operation}
+    - {need: representation_format, key: representation, value: csv}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-007"}
+    - {need: quality_or_provenance, key: source_system, value: building_management_system}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/facility-operator"}
+- id: ds-008
+  title: Procurement schedule, Building Y
+  description: Tender packages and delivery dates. Construction starts after the operation permit is granted.
+  keywords: [procurement, schedule]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: building}
+    - {need: spatial_or_project_context, key: building, value: building_y}
+    - {need: lifecycle_phase, key: phase, value: procurement}
+    - {need: representation_format, key: representation, value: csv}
+    - {need: access_and_license, key: license, value: "https://example.org/licence/restricted"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-008"}
+    - {need: quality_or_provenance, key: source_system, value: project_management_system}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-b"}
+- id: ds-009
+  title: MEP coordination model, Building Y
+  description: Mechanical, electrical and plumbing model used for clash detection.
+  keywords: [mep, coordination]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: hvac_equipment}
+    - {need: spatial_or_project_context, key: building, value: building_y}
+    - {need: lifecycle_phase, key: phase, value: construction}
+    - {need: semantic_anchor, key: ifc_entity, value: "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcPump"}
+    - {need: schema_or_standard, key: ifc_schema_version, value: IFC4}
+    - {need: representation_format, key: representation, value: ifc}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-009"}
+    - {need: quality_or_provenance, key: source_system, value: bim_authoring_tool}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-b"}
+- id: ds-010
+  title: Site survey point cloud, Bridge A12
+  description: Laser scan of the site before works. No IFC4 model or AAS submodel is derived from it yet.
+  keywords: [survey, point cloud]
+  facts:
+    - {need: asset_or_entity_scope, key: asset_type, value: bridge}
+    - {need: spatial_or_project_context, key: building, value: bridge_a12}
+    - {need: lifecycle_phase, key: phase, value: planning}
+    - {need: representation_format, key: representation, value: hybrid}
+    - {need: access_and_license, key: license, value: "https://creativecommons.org/licenses/by/4.0/"}
+    - {need: access_and_license, key: access_url, value: "https://example.org/data/ds-010"}
+    - {need: quality_or_provenance, key: source_system, value: survey_scanner}
+    - {need: descriptive_metadata, key: publisher, value: "https://example.org/org/contractor-a"}

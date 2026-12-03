@@ -103,7 +103,7 @@ The frontend exposes workflow tabs for profile editing, requirement extraction, 
 
 **RQ2 — profile generation.** Approved requirements (only) are converted into a reviewable `ProfileChangeSet`; accepted changes generate a DCAT-AP-based LinkML profile draft and SHACL shapes, with provenance from every generated element back to requirement and evidence ids, exported as a reproducibility package and merged into the visual editor only on explicit user action. See [docs/profile-generation.md](docs/profile-generation.md).
 
-**RQ2 — evaluation (planned).** Generated profiles will be compared with a reference profile on two tracks, semantic similarity and competency-question discovery testing, plus a trace check that audits the provenance chain from source evidence to each generated element. See [docs/profile-evaluation.md](docs/profile-evaluation.md) for the implementation strategy.
+**RQ2 — evaluation.** The harness in `profile-evaluation/` compares a generated profile with a reference profile on two tracks, semantic similarity and competency-question discovery testing, and runs a trace check that audits the provenance chain from source evidence to each generated element. Run it with `scripts/evaluate_rq2.py` or from the workbench Evaluation tab. The committed reference and testbed are pilot assets. See [docs/profile-evaluation.md](docs/profile-evaluation.md).
 
 Service endpoints are proxied through the main app under:
 
@@ -119,6 +119,12 @@ Service endpoints are proxied through the main app under:
 - `POST /api/requirements/save-requirement-set`
 - `POST /api/requirements/list-requirement-sets`
 - `POST /api/requirements/load-requirement-set`
+
+Evaluation endpoints (served by the main app, not by the requirement service):
+
+- `GET /api/evaluation/runs`
+- `GET /api/evaluation/runs/{id}`
+- `POST /api/evaluation/runs`
 
 The service itself remains independently deployable on port `8010`. Evaluation tooling: `scripts/extract_requirements.py` (corpus runs) and `scripts/evaluate_rq1.py` (strategy comparison incl. gold matching and review-effort metrics), with example corpus, gold set, and export artifacts under `examples/`.
 

@@ -1,0 +1,9 @@
+# Pilot reference for the RQ2 evaluation harness.
+# Any profile can be the reference: point `profile` at a LinkML file, or put a
+# `*.linkml.yaml` (and optionally a `*.ttl`) directly in this directory.
+profile: ../../profiles/templates/construct-dcat-profile.yaml
+note: >-
+  Pilot reference: the hand-authored Construct-DCAT template. The generator's
+  term registry shares its extension term names, so exact-match figures against
+  this reference are not independent. Replace it with an expert-authored
+  reference for reported results.

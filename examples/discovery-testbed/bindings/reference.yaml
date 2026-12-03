@@ -1,0 +1,16 @@
+# How the pilot reference (profiles/templates/construct-dcat-profile.yaml)
+# expresses each fact key. Written by hand from the template.
+profile: reference
+dataset_types: [dcat:Dataset, cx:ConstructionDataset]
+keys:
+  publisher: {path: [dcterms:publisher], encoding: iri}
+  access_url: {path: [dcat:distribution, dcat:accessURL], encoding: iri, node_types: [dcat:Distribution]}
+  license: {path: [dcat:distribution, dcterms:license], encoding: iri, node_types: [dcat:Distribution]}
+  representation: {path: [cx:hasRepresentationType], encoding: literal}
+  asset_type: {path: [cx:describesAssetType], encoding: iri}
+  phase: {path: [cx:hasLifecyclePhase], encoding: literal}
+  aas_submodel: {path: [cx:semanticAnchor, cx:hasAASSubmodel], encoding: iri, node_types: [cx:SemanticAnchor]}
+  ifc_entity: {path: [cx:semanticAnchor, cx:hasIFCEntity], encoding: iri, node_types: [cx:SemanticAnchor]}
+  source_system: {path: [cx:hasDataSourceSystem], encoding: literal}
+  building: null
+  ifc_schema_version: null

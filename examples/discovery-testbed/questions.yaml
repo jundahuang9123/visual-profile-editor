@@ -1,0 +1,140 @@
+# Competency questions with profile-neutral intents.
+# split: development  = the question was an extraction input (examples/requirement-corpus)
+#        held_out     = never shown to the extraction pipeline
+# kind:  retrieval    = scored on answer sets; assessment = scored on field availability
+# The held-out questions are a PILOT set written by the harness author.
+questions:
+  - id: cq-01
+    text: Which datasets describe HVAC equipment in building X?
+    split: development
+    intent:
+      - {key: asset_type, op: equals, param: asset}
+      - {key: building, op: equals, param: building}
+    params:
+      - {asset: hvac_equipment, building: building_x}
+      - {asset: hvac_equipment, building: building_y}
+  - id: cq-02
+    text: Which datasets contain sensor measurements for a given building zone?
+    split: development
+    intent:
+      - {key: asset_type, op: equals, value: sensor}
+      - {key: building, op: equals, param: building}
+    params:
+      - {building: building_x}
+      - {building: building_y}
+  - id: cq-03
+    text: Which IFC schema version does a BIM dataset conform to?
+    split: development
+    intent:
+      - {key: ifc_schema_version, op: equals, param: version}
+    params:
+      - {version: IFC4}
+      - {version: IFC4X3}
+  - id: cq-04
+    text: Which datasets reference a specific AAS submodel or semantic ID?
+    split: development
+    intent:
+      - {key: aas_submodel, op: equals, param: submodel}
+    params:
+      - {submodel: "https://example.org/aas/submodel/TechnicalData"}
+      - {submodel: "https://example.org/aas/submodel/OperationalData"}
+  - id: cq-05
+    text: Which datasets can be reused under an open license for facility-management analytics?
+    split: development
+    intent:
+      - {key: license, op: equals, value: "https://creativecommons.org/licenses/by/4.0/"}
+      - {key: phase, op: equals, value: operation}
+  - id: cq-06
+    text: Which lifecycle phase (design, construction, operation) does a dataset cover?
+    split: development
+    intent:
+      - {key: phase, op: equals, param: phase}
+    params:
+      - {phase: design}
+      - {phase: construction}
+      - {phase: operation}
+  - id: cq-07
+    text: Find all datasets published by a given contractor for a given project.
+    split: development
+    intent:
+      - {key: publisher, op: equals, param: publisher}
+      - {key: building, op: equals, param: building}
+    params:
+      - {publisher: "https://example.org/org/contractor-a", building: bridge_a12}
+      - {publisher: "https://example.org/org/contractor-b", building: building_y}
+  - id: cq-08
+    text: Assess whether a dataset is fit for energy-performance simulation before downloading it.
+    split: development
+    kind: assessment
+    needs: [asset_type, phase, representation, ifc_schema_version, source_system, license]
+  - id: ho-01
+    text: Which datasets contain a given IFC entity class?
+    split: held_out
+    intent:
+      - {key: ifc_entity, op: equals, param: entity}
+    params:
+      - {entity: "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcPump"}
+      - {entity: "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBridge"}
+  - id: ho-02
+    text: Which datasets were exported from a given source system?
+    split: held_out
+    intent:
+      - {key: source_system, op: equals, param: system}
+    params:
+      - {system: bim_authoring_tool}
+      - {system: building_management_system}
+  - id: ho-03
+    text: Which datasets are available in a given representation, such as IFC or AAS?
+    split: held_out
+    intent:
+      - {key: representation, op: equals, param: representation}
+    params:
+      - {representation: ifc}
+      - {representation: aas}
+      - {representation: csv}
+  - id: ho-04
+    text: Which construction-phase datasets describe a given asset type?
+    split: held_out
+    intent:
+      - {key: phase, op: equals, value: construction}
+      - {key: asset_type, op: equals, param: asset}
+    params:
+      - {asset: hvac_equipment}
+      - {asset: bridge}
+  - id: ho-05
+    text: Which datasets of a given organisation carry a restricted licence?
+    split: held_out
+    intent:
+      - {key: publisher, op: equals, param: publisher}
+      - {key: license, op: equals, value: "https://example.org/licence/restricted"}
+    params:
+      - {publisher: "https://example.org/org/contractor-a"}
+      - {publisher: "https://example.org/org/facility-operator"}
+  - id: ho-06
+    text: Which datasets link to any AAS submodel at all?
+    split: held_out
+    intent:
+      - {key: aas_submodel, op: exists}
+  - id: ho-07
+    text: Which operation-phase datasets exist for a given building?
+    split: held_out
+    intent:
+      - {key: phase, op: equals, value: operation}
+      - {key: building, op: equals, param: building}
+    params:
+      - {building: building_x}
+      - {building: building_y}
+  - id: ho-08
+    text: Which IFC datasets conform to a given schema version and belong to a given publisher?
+    split: held_out
+    intent:
+      - {key: representation, op: equals, value: ifc}
+      - {key: ifc_schema_version, op: equals, param: version}
+      - {key: publisher, op: equals, param: publisher}
+    params:
+      - {version: IFC4, publisher: "https://example.org/org/contractor-b"}
+  - id: ho-09
+    text: Before requesting access, check whether a dataset states its licence, publisher and source system.
+    split: held_out
+    kind: assessment
+    needs: [license, publisher, source_system]

@@ -2131,3 +2131,274 @@ button.danger {
 .candidate-suggestions--all {
   margin-top: 8px;
 }
+
+/* --- Evaluation tab ---------------------------------------------------------- */
+.eval-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  min-height: calc(100vh - 46px);
+}
+
+.eval-sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.eval-sidebar h2,
+.eval-sidebar h3 {
+  margin: 0;
+}
+
+.eval-sidebar h3 {
+  margin-top: 10px;
+}
+
+.eval-sidebar label {
+  color: var(--muted);
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.eval-sidebar input {
+  font-size: 13px;
+  min-width: 0;
+}
+
+.eval-runs {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eval-runs button {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: auto;
+  padding: 8px 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.eval-runs button span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.eval-runs button.active {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.eval-main {
+  min-width: 0;
+  padding: 0 20px 40px;
+}
+
+.eval-views {
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 -20px;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.eval-views button.active,
+.eval-switch button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.eval-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.eval-section {
+  margin-top: 22px;
+}
+
+.eval-section h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.eval-section h4 {
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+
+.eval-note,
+.eval-empty,
+.eval-params {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.eval-note {
+  margin: 0 0 10px;
+  max-width: 90ch;
+}
+
+.eval-warning {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 7px;
+  font-size: 13px;
+  margin: 14px 0 0;
+  padding: 8px 12px;
+}
+
+.eval-tiles {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.eval-tile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+}
+
+.eval-tile strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-tile span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.eval-table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.eval-table {
+  border-collapse: collapse;
+  font-size: 13px;
+  width: 100%;
+}
+
+.eval-table th,
+.eval-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.eval-table th {
+  background: var(--panel-strong);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.eval-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.eval-row-click {
+  cursor: pointer;
+}
+
+.eval-row-click:hover td {
+  background: #f1f5f9;
+}
+
+.eval-table code,
+.eval-detail code {
+  font-size: 12px;
+}
+
+.eval-detail {
+  background: var(--panel-strong);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.eval-detail p {
+  margin: 0 0 6px;
+}
+
+.eval-detail h4 {
+  margin: 8px 0 6px;
+}
+
+.eval-main pre {
+  background: #0f172a;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 12px;
+  margin: 4px 0 10px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.eval-badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.eval-badge-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.eval-badge-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.eval-badge-bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.eval-badge-muted {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .eval-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .eval-sidebar {
+    border-bottom: 1px solid var(--border);
+    border-right: 0;
+  }
+}

@@ -1,0 +1,20 @@
+# Labelled term pairs used to set the embedding threshold for matching pass 3.
+# PILOT set, written by the harness author. Replace with pairs labelled by a
+# domain expert, before any results are looked at.
+pairs:
+  - {a: "lifecycle stage . construction lifecycle stage the data was produced in", b: "has lifecycle phase . Construction lifecycle phase associated with the dataset", same: true}
+  - {a: "AAS submodel reference . link to the asset administration shell submodel", b: "has AAS submodel . AAS submodel identifier or URI used as a semantic anchor", same: true}
+  - {a: "IFC class . IFC entity classes contained in the model", b: "has IFC entity . IFC entity used as a semantic anchor", same: true}
+  - {a: "asset type . kind of construction asset the dataset describes", b: "describes asset type . construction asset type described by the dataset", same: true}
+  - {a: "source system . system the data was exported from", b: "has data source system . originating data source system", same: true}
+  - {a: "representation format . how the dataset is represented, for example ifc or aas", b: "has representation type . representation type of the dataset", same: true}
+  - {a: "ontology used . ontology the dataset conforms to", b: "uses ontology . ontology used by the dataset", same: true}
+  - {a: "granularity . level of detail of the dataset", b: "has granularity level . granularity level of the data", same: true}
+  - {a: "lifecycle stage . construction lifecycle stage the data was produced in", b: "has data source system . originating data source system", same: false}
+  - {a: "AAS submodel reference . link to the asset administration shell submodel", b: "has IFC entity . IFC entity used as a semantic anchor", same: false}
+  - {a: "asset type . kind of construction asset the dataset describes", b: "has representation type . representation type of the dataset", same: false}
+  - {a: "licence . licence under which the data can be reused", b: "has lifecycle phase . Construction lifecycle phase associated with the dataset", same: false}
+  - {a: "keyword . free text keyword", b: "uses ontology . ontology used by the dataset", same: false}
+  - {a: "provenance . statement about changes in ownership and custody", b: "has granularity level . granularity level of the data", same: false}
+  - {a: "source system . system the data was exported from", b: "describes asset type . construction asset type described by the dataset", same: false}
+  - {a: "publisher . organisation that publishes the dataset", b: "has AAS submodel . AAS submodel identifier or URI used as a semantic anchor", same: false}

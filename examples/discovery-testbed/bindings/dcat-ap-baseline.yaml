@@ -1,0 +1,17 @@
+# How plain DCAT-AP, as defined in schemas/dcat_ap_base.yaml, expresses each
+# fact key. A key set to null cannot be expressed as a structured property.
+# That base schema has no licence property, so licence is unbound here.
+profile: dcat-ap-baseline
+dataset_types: [dcat:Dataset]
+keys:
+  publisher: {path: [dcterms:publisher], encoding: iri}
+  access_url: {path: [dcat:distribution, dcat:accessURL], encoding: iri, node_types: [dcat:Distribution]}
+  representation: {path: [dcat:distribution, dcterms:format], encoding: literal, node_types: [dcat:Distribution]}
+  license: null
+  asset_type: null
+  building: null
+  phase: null
+  aas_submodel: null
+  ifc_entity: null
+  ifc_schema_version: null
+  source_system: null
