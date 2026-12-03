@@ -103,6 +103,8 @@ The frontend exposes workflow tabs for profile editing, requirement extraction, 
 
 **RQ2 — profile generation.** Approved requirements (only) are converted into a reviewable `ProfileChangeSet`; accepted changes generate a DCAT-AP-based LinkML profile draft and SHACL shapes, with provenance from every generated element back to requirement and evidence ids, exported as a reproducibility package and merged into the visual editor only on explicit user action. See [docs/profile-generation.md](docs/profile-generation.md).
 
+**RQ2 — evaluation (planned).** Generated profiles will be scored against an expert reference profile on two tracks: semantic similarity and competency-question discovery testing. See [docs/profile-evaluation.md](docs/profile-evaluation.md) for the implementation strategy.
+
 Service endpoints are proxied through the main app under:
 
 - `POST /api/requirements/analyze-artifacts`
